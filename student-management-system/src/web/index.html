@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System — SEU EMIS</title>
+  <link rel="stylesheet" href="/style.css?v=2">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">SEU</span>
+        <div>
+          <h1>Student Management System</h1>
+          <p>European University · EMIS</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnAdd">+ Add Student</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search by name, ID, program, or email…">
+        <button class="btn btn-secondary" id="btnSearch">Search</button>
+        <button class="btn btn-ghost" id="btnClear">Clear</button>
+      </div>
+      <span class="count" id="studentCount">0 students</span>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Program</th>
+              <th>Year</th>
+              <th>GPA</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable">
+            <tr><td colspan="7" class="empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Student</h2>
+        <button class="btn-close" id="btnClose">&times;</button>
+      </div>
+      <form id="studentForm">
+        <input type="hidden" id="editMode" value="add">
+        <div class="form-grid">
+          <label>
+            Internal ID
+            <input type="text" id="id" required placeholder="e.g. S006">
+          </label>
+          <label>
+            Student ID
+            <input type="text" id="studentId" required placeholder="e.g. SEU2024006">
+          </label>
+          <label>
+            First Name
+            <input type="text" id="firstName" required>
+          </label>
+          <label>
+            Last Name
+            <input type="text" id="lastName" required>
+          </label>
+          <label class="full">
+            Email
+            <input type="email" id="email" required placeholder="name@seu.edu.ge">
+          </label>
+          <label class="full">
+            Program
+            <input type="text" id="program" required placeholder="e.g. Computer Science">
+          </label>
+          <label>
+            Year
+            <input type="number" id="year" min="1" max="6" value="1" required>
+          </label>
+          <label>
+            GPA
+            <input type="number" id="gpa" min="0" max="4" step="0.01" value="3.0" required>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="btnCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSave">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/app.js?v=2"></script>
+</body>
+</html>

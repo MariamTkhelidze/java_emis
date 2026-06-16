@@ -1,0 +1,6 @@
+id,firstName,lastName,email,studentId,program,year,gpa
+S001,Nino,Beridze,nino.beridze@seu.edu.ge,SEU2024001,Computer Science,2,3.75
+S002,Giorgi,Kvlividze,giorgi.kvlividze@seu.edu.ge,SEU2024002,Business Administration,3,3.40
+S003,Mariam,Gvasalia,mariam.gvasalia@seu.edu.ge,SEU2024003,Law,1,3.90
+S004,Luka,Tskhadadze,luka.tskhadadze@seu.edu.ge,SEU2024004,Economics,2,3.20
+S005,Ana,Japaridze,ana.japaridze@seu.edu.ge,SEU2024005,Informatics,4,3.55

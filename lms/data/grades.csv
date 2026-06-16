@@ -1,0 +1,6 @@
+gradeId|studentId|courseId|assignment|score|maxScore
+G001|STU001|CRS001|Midterm Exam|85.0|100.0
+G002|STU001|CRS001|Final Project|92.0|100.0
+G003|STU001|CRS002|Assignment 1|78.0|100.0
+G004|STU002|CRS001|Midterm Exam|72.0|100.0
+G005|STU003|CRS003|Case Study|88.0|100.0

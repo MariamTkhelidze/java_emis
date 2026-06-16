@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduCore LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=5">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">E</div>
+        <span class="brand-name">EduCore</span>
+      </div>
+      <button class="collapse-btn" id="collapseBtn" title="Collapse">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section-label">MAIN</div>
+      <a class="nav-link active" data-page="dashboard" href="#">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-link" data-page="courses" href="#">
+        <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Courses</span>
+      </a>
+      <a class="nav-link" data-page="students" href="#">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Students</span>
+      </a>
+      <a class="nav-link" data-page="enrollments" href="#">
+        <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span>Enrollments</span>
+      </a>
+      <a class="nav-link" data-page="grades" href="#">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Grades & GPA</span>
+      </a>
+
+      <div class="nav-section-label">COMMUNICATION</div>
+      <a class="nav-link" data-page="messages" href="#">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Messages</span>
+        <span class="nav-badge" id="msgCount">2</span>
+      </a>
+      <a class="nav-link" data-page="notifications" href="#">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Notifications</span>
+        <span class="nav-badge" id="notifCount">3</span>
+      </a>
+
+      <div class="nav-section-label">ACCOUNT</div>
+      <a class="nav-link" data-page="finance" href="#">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <span>Finance</span>
+      </a>
+      <a class="nav-link" data-page="profile" href="#">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile & Docs</span>
+      </a>
+      <a class="nav-link nav-exit" href="#" id="exitLink">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Sign Out</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Admin</div>
+        <div class="user-role">Student</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="layout" id="layout">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="globalSearch" placeholder="Search courses, students..." type="text">
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" data-page="notifications" title="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="dot-badge" id="notifDot"></span>
+        </button>
+        <button class="icon-btn" data-page="messages" title="Messages">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="dot-badge" id="msgDot"></span>
+        </button>
+        <div class="topbar-avatar" data-page="profile" id="topbarAvatar">A</div>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <main class="content" id="content">
+
+      <!-- ─── DASHBOARD ─── -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Good day! 👋</h1>
+            <p class="page-sub">Here's what's happening in your learning journey.</p>
+          </div>
+          <button class="btn-primary" onclick="showPage('courses')">+ New Course</button>
+        </div>
+
+        <!-- Priority banner (hidden when empty) -->
+        <div class="alert-banner" id="alertBanner" style="display:none">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="alertText"></span>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="stat-grid" id="statGrid"></div>
+
+        <!-- Main grid -->
+        <div class="dash-grid">
+          <!-- Course cards -->
+          <div class="dash-main">
+            <div class="section-header">
+              <h2>Your Courses</h2>
+              <a href="#" class="see-all" data-page="courses">View all →</a>
+            </div>
+            <div class="course-cards" id="courseCards"></div>
+          </div>
+
+          <!-- Right panel -->
+          <aside class="dash-aside">
+            <!-- GPA Ring -->
+            <div class="widget gpa-widget">
+              <h3>Academic GPA</h3>
+              <div class="gpa-ring-wrap">
+                <svg class="gpa-ring" viewBox="0 0 120 120">
+                  <circle class="ring-track" cx="60" cy="60" r="50"/>
+                  <circle class="ring-fill" id="gpaRingFill" cx="60" cy="60" r="50"
+                    stroke-dasharray="0 314"/>
+                </svg>
+                <div class="gpa-label" id="gpaLabel">—</div>
+              </div>
+              <p class="gpa-sub" id="gpaSub">No grades yet</p>
+            </div>
+
+            <!-- Upcoming -->
+            <div class="widget">
+              <div class="section-header"><h3>Upcoming</h3></div>
+              <ul class="upcoming-list" id="upcomingList"></ul>
+            </div>
+
+            <!-- Recent activity -->
+            <div class="widget">
+              <div class="section-header"><h3>Recent Activity</h3></div>
+              <ul class="activity-feed" id="activityFeed"></ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ─── COURSES ─── -->
+      <section class="page" id="page-courses">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Courses</h1>
+            <p class="page-sub">Manage all available courses</p>
+          </div>
+          <button class="btn-primary" onclick="openCourseForm(null)">+ Add Course</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="courseSearch" placeholder="Search by title, code, instructor…" type="search">
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="tbl">
+            <thead><tr><th>Code</th><th>Title</th><th>Instructor</th><th>Credits</th><th>Enrolled</th><th>Capacity</th><th>Actions</th></tr></thead>
+            <tbody id="coursesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── STUDENTS ─── -->
+      <section class="page" id="page-students">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Students</h1>
+            <p class="page-sub">All registered students</p>
+          </div>
+          <button class="btn-primary" onclick="openStudentForm(null)">+ Add Student</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="studentSearch" placeholder="Search by name, ID, email…" type="search">
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="tbl">
+            <thead><tr><th>Student ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Courses</th><th>Actions</th></tr></thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── ENROLLMENTS ─── -->
+      <section class="page" id="page-enrollments">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Enrollments</h1>
+            <p class="page-sub">Course registrations with capacity checks</p>
+          </div>
+          <button class="btn-primary" onclick="openEnrollForm()">+ Enroll Student</button>
+        </div>
+        <div class="table-card">
+          <table class="tbl">
+            <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Actions</th></tr></thead>
+            <tbody id="enrollBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── GRADES ─── -->
+      <section class="page" id="page-grades">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Grades & GPA</h1>
+            <p class="page-sub">Assignments, scores and GPA calculation</p>
+          </div>
+          <button class="btn-primary" onclick="openGradeForm(null)">+ Add Grade</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="gradeStudentFilter" placeholder="Filter by Student ID…" type="text">
+          </div>
+          <button class="btn-outline" id="calcGpaBtn">Calculate GPA</button>
+          <span class="gpa-inline" id="gpaInline"></span>
+        </div>
+        <div class="table-card">
+          <table class="tbl">
+            <thead><tr><th>Student</th><th>Course</th><th>Assignment</th><th>Score</th><th>Max</th><th>%</th><th>Grade</th><th>Actions</th></tr></thead>
+            <tbody id="gradesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── MESSAGES ─── -->
+      <section class="page" id="page-messages">
+        <div class="page-header">
+          <h1 class="page-title">Messages</h1>
+          <button class="btn-outline" onclick="markAllRead()">Mark all read</button>
+        </div>
+        <div class="msg-layout">
+          <div class="msg-list" id="msgList"></div>
+          <div class="msg-detail" id="msgDetail">
+            <div class="msg-empty">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <p>Select a message to read</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── NOTIFICATIONS ─── -->
+      <section class="page" id="page-notifications">
+        <div class="page-header">
+          <h1 class="page-title">Notifications & Orders</h1>
+        </div>
+        <div class="notif-grid">
+          <div class="table-card">
+            <div class="card-label">Notifications</div>
+            <div id="notifList"></div>
+          </div>
+          <div class="table-card">
+            <div class="card-label">Orders / Commands</div>
+            <div id="orderList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── FINANCE ─── -->
+      <section class="page" id="page-finance">
+        <div class="page-header">
+          <h1 class="page-title">Finance</h1>
+        </div>
+        <div class="finance-layout">
+          <div class="finance-cards">
+            <div class="fin-card green">
+              <div class="fin-label">Balance</div>
+              <div class="fin-amount" id="finBalance">0 GEL</div>
+              <div class="fin-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            </div>
+            <div class="fin-card red">
+              <div class="fin-label">Debt</div>
+              <div class="fin-amount" id="finDebt">-868.30 GEL</div>
+              <div class="fin-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+            </div>
+            <div class="fin-card amber">
+              <div class="fin-label">Status</div>
+              <div class="fin-amount" style="font-size:1.1rem">Suspended</div>
+              <div class="fin-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            </div>
+          </div>
+          <div class="table-card" style="margin-top:24px">
+            <div class="card-label">Payment History</div>
+            <table class="tbl">
+              <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>16.06.2026</td><td>Tuition Fee — Semester I</td><td class="text-red">-868.30 GEL</td><td><span class="badge-chip red">Overdue</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PROFILE ─── -->
+      <section class="page" id="page-profile">
+        <div class="page-header">
+          <h1 class="page-title">Profile & Documents</h1>
+        </div>
+        <div class="profile-layout">
+          <div class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">A</div>
+            <h2 id="profileName">—</h2>
+            <p class="profile-id" id="profileStudentId">ID: —</p>
+            <div class="profile-details">
+              <div class="profile-row"><span>Email</span><strong id="profileEmail">—</strong></div>
+              <div class="profile-row"><span>Phone</span><strong id="profilePhone">—</strong></div>
+              <div class="profile-row"><span>Program</span><strong>Computer Science</strong></div>
+              <div class="profile-row"><span>ECTS</span><strong>180</strong></div>
+            </div>
+          </div>
+          <div class="profile-right">
+            <div class="table-card">
+              <div class="card-label">Documents</div>
+              <ul class="doc-list">
+                <li><span>📋</span>Student Status Certificate</li>
+                <li><span>📋</span>Academic Transcript</li>
+                <li><span>🪪</span>Student ID Card</li>
+                <li><span>📑</span>Enrollment Confirmation</li>
+              </ul>
+            </div>
+            <div class="table-card" style="margin-top:16px">
+              <div class="card-label">Activity Log</div>
+              <table class="tbl"><thead><tr><th>Time</th><th>Action</th></tr></thead>
+              <tbody id="activityLog"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ─── MODAL ─── -->
+  <div class="modal-overlay hidden" id="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Form</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button class="btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" id="modalSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── EXIT CONFIRM ─── -->
+  <div class="modal-overlay hidden" id="exitModal">
+    <div class="modal-box" style="max-width:360px;text-align:center;padding:40px 32px">
+      <div style="font-size:52px;margin-bottom:16px">🚪</div>
+      <h3 style="margin-bottom:8px;font-size:18px">Sign out?</h3>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:28px">You will be logged out of EduCore LMS.</p>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button class="btn-outline" onclick="document.getElementById('exitModal').classList.add('hidden')">Cancel</button>
+        <button class="btn-danger" onclick="doSignOut()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js?v=5"></script>
+</body>
+</html>
