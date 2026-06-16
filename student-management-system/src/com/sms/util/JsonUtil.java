@@ -7,7 +7,7 @@ import com.sms.model.Student;
  * Minimal JSON helpers — no external libraries required.
  */
 public final class JsonUtil {
-
+          
     private JsonUtil() {}
 
     public static String studentToJson(Student s) {
