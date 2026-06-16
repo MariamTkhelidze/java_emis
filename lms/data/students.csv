@@ -1,1 +1,1 @@
-id,firstName,lastName,email,studentId,program,year,gpa
+id|firstName|lastName|email|studentId|phone|courses
